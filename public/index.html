@@ -8,8 +8,8 @@
 </head>
 <body>
 <header>
-  <h1>사진 투표</h1>
-  <p class="sub">마음에 드는 사진을 개수 제한 없이 고르고 <b>제출</b>을 누르세요. 모두의 투표로 1위부터 30위까지 정해져요.</p>
+  <h1>사진 투표 <span id="round-badge" class="badge"></span></h1>
+  <p id="intro" class="sub">마음에 드는 사진을 개수 제한 없이 고르고 <b>제출</b>을 누르세요. 모두의 투표로 1위부터 30위까지 정해져요.</p>
   <nav id="tabs" role="tablist"></nav>
 </header>
 
@@ -20,11 +20,51 @@
 
   <section id="result-view" hidden>
     <div class="result-head">
-      <h2>투표 결과 TOP 30</h2>
+      <h2 id="result-title">투표 결과 TOP 30</h2>
       <p id="result-meta" class="sub"></p>
     </div>
     <ol id="ranking" class="ranking"></ol>
-    <button id="back" class="ghost" type="button">사진 다시 보기</button>
+    <div class="row">
+      <button id="back" class="ghost" type="button">사진 다시 보기</button>
+      <button id="detail" class="ghost" type="button">자세히 보기 (모든 사진 표수)</button>
+    </div>
+  </section>
+
+  <section id="detail-view" hidden>
+    <div class="result-head">
+      <h2>자세히 보기</h2>
+      <p class="sub">
+        <label for="round-select">회차</label>
+        <select id="round-select"></select>
+        <span id="detail-meta"></span>
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table id="detail-table">
+        <thead><tr><th>순위</th><th>사진</th><th>번호</th><th>카테고리</th><th>표</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <form id="revote-form" class="panel" novalidate>
+      <h3>재투표</h3>
+      <p class="sub" id="revote-from"></p>
+      <label class="field">
+        <span>몇 표 이상인 사진으로 다시 투표할까요?</span>
+        <span class="inline"><input id="threshold" type="number" min="1" step="1" value="2" inputmode="numeric" required> 표 이상</span>
+      </label>
+      <fieldset class="field">
+        <legend>한 사람이 고를 수 있는 사진 수</legend>
+        <label class="radio"><input type="radio" name="limit" value="none" checked> 제한 없음</label>
+        <label class="radio"><input type="radio" name="limit" value="some"> 제한 있음</label>
+        <span class="inline" id="max-wrap" hidden><input id="max-picks" type="number" min="1" step="1" value="1" inputmode="numeric"> 장까지</span>
+      </fieldset>
+      <p id="revote-preview" class="preview" aria-live="polite"></p>
+      <div class="row">
+        <button id="revote" type="submit">재투표</button>
+        <button id="detail-back" class="ghost" type="button">돌아가기</button>
+      </div>
+    </form>
   </section>
 </main>
 
