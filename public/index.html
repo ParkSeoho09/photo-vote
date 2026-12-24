@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 투표</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>사진 투표</h1>
+  <p class="sub">마음에 드는 사진을 개수 제한 없이 고르고 <b>제출</b>을 누르세요. 모두의 투표로 1위부터 30위까지 정해져요.</p>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+
+<main>
+  <section id="vote-view">
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="result-view" hidden>
+    <div class="result-head">
+      <h2>투표 결과 TOP 30</h2>
+      <p id="result-meta" class="sub"></p>
+    </div>
+    <ol id="ranking" class="ranking"></ol>
+    <button id="back" class="ghost" type="button">사진 다시 보기</button>
+  </section>
+</main>
+
+<footer id="bar">
+  <span id="count">0장 선택</span>
+  <button id="clear" class="ghost" type="button" disabled>선택 해제</button>
+  <button id="submit" type="button" disabled>제출</button>
+  <button id="see" class="ghost" type="button">순위 보기</button>
+</footer>
+
+<dialog id="viewer">
+  <img id="viewer-img" alt="">
+  <div class="viewer-bar">
+    <button id="viewer-pick" type="button">선택</button>
+    <button id="viewer-close" class="ghost" type="button">닫기</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
