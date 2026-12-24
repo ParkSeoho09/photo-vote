@@ -2,14 +2,15 @@
 
 사진을 **1명 / 2~5명 / 6명 이상 / 기타(사람 없음)** 카테고리로 나눠 보여주고, 개수 제한 없이 골라 제출하면 모두의 투표로 정한 **1위~30위**를 보여주는 사이트입니다.
 
-- 투표는 서버(Deno Deploy)의 **Deno KV**에 저장됩니다.
+- 투표는 서버(Cloudflare Workers)의 **D1 데이터베이스**에 저장됩니다.
 - 순위는 서버에서 계산합니다. 표가 같으면 **번호가 앞인 사진**이 더 높은 순위이고, 같은 순위에 두 장이 오는 일은 없습니다.
-- 한 번 제출할 때 같은 사진은 1표로만 셉니다.
+- 한 번 제출할 때 같은 사진은 1표로만 셉니다. 여러 명이 동시에 투표해도 표가 사라지지 않도록 한 트랜잭션으로 저장합니다.
 
 ## 구조
 
 ```
-main.ts              서버 (API + 정적 파일)
+src/worker.js        서버 (API, 순위 계산)
+wrangler.jsonc       Cloudflare 설정 (정적 파일 + D1)
 public/index.html    화면
 public/app.js        카테고리, 선택, 제출, 순위 표시
 public/style.css
@@ -29,13 +30,13 @@ public/thumbs/       썸네일 (긴 변 520px)
 ## 로컬 실행
 
 ```
-deno task start
+npm install
+npm run dev
 ```
 
-`http://localhost:8000` 에서 열립니다.
+`http://localhost:8787` 에서 열립니다.
 
-## 배포 (Deno Deploy)
+## 배포
 
-1. https://console.deno.com 에서 GitHub로 로그인
-2. New App → 이 저장소 선택, Entrypoint `main.ts`
-3. Databases에서 Deno KV를 만들어 이 앱에 연결
+Cloudflare 대시보드 → Workers & Pages → Create → Import a repository → 이 저장소를 고르면 됩니다.
+D1 데이터베이스(`photo-vote-db`)는 처음 배포할 때 자동으로 만들어지고, 표는 첫 요청 때 생성됩니다.
